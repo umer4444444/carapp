@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarPool Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">🚗 CarPool Admin</div>
+      <p class="login-sub">Sign in to access the dashboard</p>
+      <input type="email" id="adminEmail" placeholder="Admin Email" class="input" />
+      <input type="password" id="adminPassword" placeholder="Password" class="input" />
+      <button class="btn-primary" onclick="adminLogin()">Sign In</button>
+      <p id="loginError" class="error-msg" style="display:none;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="dashboard" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">🚗 CarPool</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="showSection('overview')">📊 Overview</a>
+        <a href="#" class="nav-item" onclick="showSection('users')">👥 Users</a>
+        <a href="#" class="nav-item" onclick="showSection('rides')">🗺️ Rides</a>
+        <a href="#" class="nav-item" onclick="showSection('drivers')">🚗 Drivers</a>
+      </nav>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">Overview</h1>
+          <p class="page-sub">Real-time platform analytics</p>
+        </div>
+        <div class="header-right">
+          <div class="live-badge">🟢 Live</div>
+          <span id="adminLabel" class="admin-label">Admin</span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW SECTION -->
+      <section id="section-overview" class="section">
+        <div class="stat-grid" id="statGrid">
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+          <div class="stat-card loading">—</div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-box">
+            <h3 class="chart-title">Ride Status Distribution</h3>
+            <canvas id="rideChart" width="300" height="180"></canvas>
+          </div>
+          <div class="chart-box">
+            <h3 class="chart-title">User Breakdown</h3>
+            <canvas id="userChart" width="300" height="180"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS SECTION -->
+      <section id="section-users" class="section" style="display:none;">
+        <div class="table-header">
+          <h2 class="section-title">All Users</h2>
+          <input type="text" id="userSearch" placeholder="🔍 Search by name or email..." class="search-input" oninput="filterUsers()" />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="usersPagination"></div>
+      </section>
+
+      <!-- RIDES SECTION -->
+      <section id="section-rides" class="section" style="display:none;">
+        <div class="table-header">
+          <h2 class="section-title">All Rides</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Ride ID</th><th>Rider</th><th>Driver</th><th>Pickup</th><th>Dropoff</th><th>Status</th><th>Fare</th><th>Date</th></tr>
+            </thead>
+            <tbody id="ridesTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="ridesPagination"></div>
+      </section>
+
+      <!-- DRIVERS SECTION -->
+      <section id="section-drivers" class="section" style="display:none;">
+        <div class="table-header">
+          <h2 class="section-title">Driver Management</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Vehicle</th><th>Verified</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="driversTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
